@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check if user is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Default rule: Public read access for CMS data, write access restricted to authenticated Admin
+    match /{document=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Donation Submissions collection (public donor UTR submission)
+    match /donationSubmissions/{submissionId} {
+      allow create: if true; // Public donors can submit UTR receipt requests
+      allow read, update, delete: if isAuthenticated(); // Only authenticated Admin can view/audit
+    }
+
+    // Contact Messages collection (public visitor enquiry submission)
+    match /contactMessages/{messageId} {
+      allow create: if true; // Public visitors can submit enquiry messages
+      allow read, update, delete: if isAuthenticated(); // Only authenticated Admin can view/manage
+    }
+  }
+}

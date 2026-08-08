@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ma Gayatri Devi Foundation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#002111",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006d3d",
+                        "surface-container-high": "#dde9ff",
+                        "background": "#f8f9ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface": "#101c2c",
+                        "surface": "#f8f9ff",
+                        "outline-variant": "#bec9bf",
+                        "secondary-container": "#97f3b5",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#84d8a7",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#6f3900",
+                        "tertiary": "#6d3800",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb77f",
+                        "on-secondary-container": "#047240",
+                        "on-tertiary-container": "#ffcda8",
+                        "primary-fixed-dim": "#84d8a7",
+                        "surface-tint": "#0d6c44",
+                        "inverse-on-surface": "#eaf1ff",
+                        "outline": "#6f7a71",
+                        "on-surface-variant": "#3f4942",
+                        "on-secondary-fixed-variant": "#00522d",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#7ed99e",
+                        "surface-variant": "#d7e3f9",
+                        "on-secondary-fixed": "#00210f",
+                        "inverse-surface": "#253141",
+                        "tertiary-container": "#904b00",
+                        "on-primary-container": "#94e9b6",
+                        "tertiary-fixed": "#ffdcc4",
+                        "on-background": "#101c2c",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#2f1500",
+                        "primary-fixed": "#a0f4c1",
+                        "secondary-fixed": "#9af6b8",
+                        "surface-container-highest": "#d7e3f9",
+                        "surface-container": "#e6eeff",
+                        "primary-container": "#0b6b43",
+                        "primary": "#005131",
+                        "on-primary-fixed-variant": "#005231",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#cedbf0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "24px",
+                        "section-gap": "120px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            border-left: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 40px -4px rgba(11, 107, 67, 0.04), 0 8px 12px -4px rgba(0, 0, 0, 0.04);
+        }
+        .btn-primary {
+            background-color: #FF8A00;
+            color: #ffffff;
+            border-radius: 9999px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 138, 0, 0.3);
+        }
+    </style>
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+        import { getAnalytics } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js';
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyCM4_6no1z8b5v9UQfSTp89Oo-5ZGAtt2o",
+          authDomain: "magayatridevi-foundation.firebaseapp.com",
+          projectId: "magayatridevi-foundation",
+          storageBucket: "magayatridevi-foundation.firebasestorage.app",
+          messagingSenderId: "373510006871",
+          appId: "1:373510006871:web:2169feb24523693c9d1b12",
+          measurementId: "G-TEX7DTLXW2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        window.firebaseApp = app;
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="bg-surface/70 dark:bg-surface-container-highest/70 backdrop-blur-xl docked full-width top-0 sticky z-50 bg-white/70 backdrop-blur-md border-b border-white/20 shadow-20px-40px-4% dark:shadow-none flex justify-between items-center w-full px-margin-desktop py-4 sticky top-0 z-50">
+<div class="flex items-center">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Ma Gayatri Devi Foundation</span>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-primary dark:text-secondary-container font-bold border-b-2 border-primary dark:border-secondary-container pb-1 hover:scale-105 transition-transform duration-300 font-body-md text-body-md" href="#">Our Mission</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:scale-105 transition-transform duration-300 font-body-md text-body-md" href="#">Impact</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:scale-105 transition-transform duration-300 font-body-md text-body-md" href="#">Projects</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:scale-105 transition-transform duration-300 font-body-md text-body-md" href="#">Transparency</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:scale-105 transition-transform duration-300 font-body-md text-body-md" href="#">About Us</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">language</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">public</span></button>
+<button class="text-primary hover:text-primary-fixed-dim font-label-md text-label-md transition-colors hidden lg:block">Contact Us</button>
+<button class="btn-primary px-6 py-2 font-label-md text-label-md">Donate Now</button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-80" data-alt="A diverse group of smiling children holding hands in a sunlit field, symbolizing hope, education, and unity. The lighting is warm and bright, with a soft, ethereal quality. High-quality photography, vibrant colors, shallow depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC8oaewMUre_G6zzBcpCA7AVn0xM9a9BD0wBxmUXe4TnH16fjyt7uzTSw02hpGUqXpzq4pxgAF6pRqNdFxZIDd4BlDOSZyv0e1-HQ7oUmfB6uN7iR8s62C-lS_JxxbCZJhR1vXR5JZnxwH8h2ZaRTkDJ3-5vuodFWY-Xa2naMuhxQQQSURS4ZqOqiiJiiPPbDF7IdBzCbDiCT54rLJKLKsWboXPGmwmGK0nx-4OB_8Wz9B4VYroFM4_vw')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto flex flex-col items-center">
+<span class="inline-block px-4 py-1.5 rounded-full bg-primary-container/10 text-primary font-label-md text-label-md mb-6 backdrop-blur-md border border-primary/20">Empowering Nature &amp; Humanity</span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-primary mb-6 drop-shadow-sm">Together We Can Build A Better Tomorrow</h1>
+<p class="font-body-lg text-on-surface-variant mb-10 max-w-2xl text-center">Fostering education, healthcare, and sustainable communities to uplift lives and protect our environment.</p>
+<div class="flex gap-4">
+<button class="btn-primary px-8 py-3 font-label-md text-label-md">Join Our Mission</button>
+<button class="px-8 py-3 rounded-full border-[1.5px] border-primary text-primary font-label-md text-label-md hover:bg-primary/5 transition-colors">Discover More</button>
+</div>
+</div>
+</section>
+<!-- Impact Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low relative">
+<div class="max-w-container-max mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter relative z-10 -mt-24">
+<div class="glass-panel rounded-[24px] p-8 text-center hover:-translate-y-2 transition-transform duration-300">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mx-auto mb-4 text-on-secondary-container">
+<span class="material-symbols-outlined text-3xl">family_restroom</span>
+</div>
+<h3 class="font-display-lg-mobile text-primary mb-2">5,000+</h3>
+<p class="font-body-md text-on-surface-variant">Families Supported</p>
+</div>
+<div class="glass-panel rounded-[24px] p-8 text-center hover:-translate-y-2 transition-transform duration-300">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mx-auto mb-4 text-on-secondary-container">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+</div>
+<h3 class="font-display-lg-mobile text-primary mb-2">200+</h3>
+<p class="font-body-md text-on-surface-variant">Health Camps</p>
+</div>
+<div class="glass-panel rounded-[24px] p-8 text-center hover:-translate-y-2 transition-transform duration-300">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mx-auto mb-4 text-on-secondary-container">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<h3 class="font-display-lg-mobile text-primary mb-2">10k+</h3>
+<p class="font-body-md text-on-surface-variant">Students Educated</p>
+</div>
+<div class="glass-panel rounded-[24px] p-8 text-center hover:-translate-y-2 transition-transform duration-300">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mx-auto mb-4 text-on-secondary-container">
+<span class="material-symbols-outlined text-3xl">volunteer_activism</span>
+</div>
+<h3 class="font-display-lg-mobile text-primary mb-2">1,500+</h3>
+<p class="font-body-md text-on-surface-variant">Active Volunteers</p>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-on-primary-fixed text-on-primary dark:text-on-primary-fixed-variant font-body-md text-body-md full-width border-t border-on-primary/10 flat w-full px-margin-desktop py-section-gap flex flex-col md:flex-row justify-between gap-gutter">
+<div class="flex flex-col gap-6 max-w-sm">
+<span class="font-headline-lg text-headline-lg font-bold text-secondary-fixed">Ma Gayatri Devi Foundation</span>
+<p class="text-on-primary/80">Empowering Nature and Humanity through sustainable action and compassionate service.</p>
+</div>
+<div class="flex flex-wrap gap-16">
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-label-md font-bold text-secondary-fixed">Quick Links</h4>
+<a class="text-on-primary/80 hover:text-on-primary transition-colors hover:translate-x-1 duration-200" href="#">Privacy Policy</a>
+<a class="text-on-primary/80 hover:text-on-primary transition-colors hover:translate-x-1 duration-200" href="#">Terms of Service</a>
+<a class="text-on-primary/80 hover:text-on-primary transition-colors hover:translate-x-1 duration-200" href="#">Quick Links</a>
+<a class="text-on-primary/80 hover:text-on-primary transition-colors hover:translate-x-1 duration-200" href="#">Impact Areas</a>
+<a class="text-on-primary/80 hover:text-on-primary transition-colors hover:translate-x-1 duration-200" href="#">Contact Us</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-label-md font-bold text-secondary-fixed">Connect</h4>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full bg-on-primary/10 flex items-center justify-center hover:bg-on-primary/20 transition-colors"><span class="material-symbols-outlined text-on-primary">qr_code_2</span></button>
+<button class="w-10 h-10 rounded-full bg-on-primary/10 flex items-center justify-center hover:bg-on-primary/20 transition-colors"><span class="material-symbols-outlined text-on-primary">photo_camera</span></button>
+<button class="w-10 h-10 rounded-full bg-on-primary/10 flex items-center justify-center hover:bg-on-primary/20 transition-colors"><span class="material-symbols-outlined text-on-primary">play_arrow</span></button>
+</div>
+</div>
+</div>
+<div class="w-full text-center mt-12 pt-8 border-t border-on-primary/10">
+<p class="text-on-primary/60 text-sm">© 2024 Ma Gayatri Devi Foundation. All rights reserved.</p>
+</div>
+</footer>
+</body></html>
