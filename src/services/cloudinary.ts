@@ -3,6 +3,8 @@ import { saveMediaRecord } from './mediaService';
 export interface UploadResult {
   url: string;
   publicId: string;
+  secure_url?: string;
+  public_id?: string;
   format: string;
   bytes: number;
 }
@@ -84,6 +86,8 @@ export const uploadToCloudinary = (
           resolve({
             url: secureUrl,
             publicId,
+            secure_url: secureUrl,
+            public_id: publicId,
             format,
             bytes,
           });

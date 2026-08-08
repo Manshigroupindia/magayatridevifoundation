@@ -30,7 +30,7 @@ export interface ImpactMetric {
   suffix: string;
   label: string;
   iconName: string;
-  description: string;
+  description?: string;
 }
 
 export interface ServiceProgram {

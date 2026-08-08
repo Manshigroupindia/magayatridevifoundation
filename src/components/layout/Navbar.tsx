@@ -8,6 +8,7 @@ import { useBranding } from '../../context/BrandingContext';
 interface NavbarProps {
   onDonateClick?: () => void;
   onSearchClick?: () => void;
+  onOpenSearch?: () => void;
 }
 
 declare global {
@@ -17,7 +18,8 @@ declare global {
   }
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onDonateClick, onSearchClick }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onDonateClick, onSearchClick, onOpenSearch }) => {
+  const handleSearchClick = onSearchClick || onOpenSearch;
   const isScrolled = useScrollHeader(20);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname, navigate } = useRouter();
@@ -182,9 +184,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onDonateClick, onSearchClick }) 
             </div>
 
             {/* Search Trigger Button */}
-            {onSearchClick && (
+            {handleSearchClick && (
               <button
-                onClick={onSearchClick}
+                onClick={handleSearchClick}
                 className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white hover:border-emerald-500 transition-all"
                 title="Search website"
               >
@@ -207,9 +209,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onDonateClick, onSearchClick }) 
 
           {/* Mobile Right Controls: Search + Hamburger Menu */}
           <div className="lg:hidden flex items-center gap-2 shrink-0">
-            {onSearchClick && (
+            {handleSearchClick && (
               <button
-                onClick={onSearchClick}
+                onClick={handleSearchClick}
                 className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl bg-slate-800/90 text-slate-200 hover:text-white hover:bg-slate-700 transition-colors flex items-center justify-center"
                 aria-label="Search"
               >
