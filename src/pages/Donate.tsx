@@ -90,8 +90,8 @@ export const Donate: React.FC = () => {
     setUploadingScreenshot(true);
     try {
       const res = await uploadToCloudinary(file);
-      setScreenshotUrl(res.secure_url);
-      setScreenshotPublicId(res.public_id || '');
+      setScreenshotUrl(res.secure_url || res.url || '');
+      setScreenshotPublicId(res.public_id || res.publicId || '');
     } catch (err: any) {
       alert('Failed to upload screenshot. Please try again.');
     } finally {

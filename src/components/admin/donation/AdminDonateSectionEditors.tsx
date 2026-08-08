@@ -43,7 +43,7 @@ export const AdminDonateHeroManager: React.FC<Props> = ({ onBack }) => {
     setUploading(true);
     try {
       const res = await uploadToCloudinary(file);
-      setFormData((prev) => ({ ...prev, bgImage: res.secure_url }));
+      setFormData((prev) => ({ ...prev, bgImage: res.secure_url || res.url || '' }));
     } catch (err: any) {
       alert(err.message || 'Image upload failed');
     } finally {
@@ -171,7 +171,7 @@ export const AdminDonateWhySupportManager: React.FC<Props> = ({ onBack }) => {
     setUploading(true);
     try {
       const res = await uploadToCloudinary(file);
-      setFormData((prev) => ({ ...prev, mainImage: res.secure_url }));
+      setFormData((prev) => ({ ...prev, mainImage: res.secure_url || res.url || '' }));
     } catch (err: any) {
       alert(err.message || 'Upload failed');
     } finally {
@@ -569,7 +569,7 @@ export const AdminDonateCTAManager: React.FC<Props> = ({ onBack }) => {
     setUploading(true);
     try {
       const res = await uploadToCloudinary(file);
-      setFormData((prev) => ({ ...prev, bgImage: res.secure_url }));
+      setFormData((prev) => ({ ...prev, bgImage: res.secure_url || res.url || '' }));
     } catch (err: any) {
       alert(err.message || 'Upload failed');
     } finally {

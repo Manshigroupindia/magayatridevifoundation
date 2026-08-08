@@ -3,8 +3,8 @@ import { saveMediaRecord } from './mediaService';
 export interface UploadResult {
   url: string;
   publicId: string;
-  secure_url?: string;
-  public_id?: string;
+  secure_url: string;
+  public_id: string;
   format: string;
   bytes: number;
 }
