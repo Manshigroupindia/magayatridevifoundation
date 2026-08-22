@@ -168,34 +168,57 @@ input:focus, textarea:focus, select:focus {
   }
 }
 
-/* Google Translate Clean Styling */
-.goog-te-gadget {
-  font-family: 'Inter', sans-serif !important;
-  font-size: 11px !important;
-  color: transparent !important;
-}
-
-.goog-te-gadget .goog-te-combo {
-  background: transparent !important;
-  border: none !important;
-  color: #005131 !important;
-  font-weight: 700 !important;
-  font-size: 12px !important;
-  outline: none !important;
-  cursor: pointer !important;
-  padding: 0 4px !important;
-}
-
-.goog-te-gadget span {
+/* Google Translate Clean Integration Styles */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-spinner-pos {
   display: none !important;
-}
-
-.goog-te-banner-frame.skiptranslate {
-  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
 }
 
 body {
   top: 0px !important;
+  position: static !important;
+}
+
+#google_translate_element {
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.goog-te-gadget {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Custom scrollbar for language selector dropdown */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.8);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.6);
 }
 
 /* Custom scrollbar */

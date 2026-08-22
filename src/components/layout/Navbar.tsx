@@ -1,21 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Menu, X, Heart, Languages } from 'lucide-react';
+import { Search, Menu, X, Heart } from 'lucide-react';
 import { useScrollHeader } from '../../hooks/useScrollHeader';
 import { useRouter } from '../../router/Router';
 import { useBranding } from '../../context/BrandingContext';
+import { LanguageTranslator } from './LanguageTranslator';
 
 interface NavbarProps {
   onDonateClick?: () => void;
   onSearchClick?: () => void;
   onOpenSearch?: () => void;
-}
-
-declare global {
-  interface Window {
-    googleTranslateElementInit?: () => void;
-    google?: any;
-  }
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onDonateClick, onSearchClick, onOpenSearch }) => {
@@ -78,35 +72,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onDonateClick, onSearchClick, on
     };
   }, [mobileMenuOpen]);
 
-  // Initialize Free Google Translate Widget once
-  useEffect(() => {
-    window.googleTranslateElementInit = () => {
-      if (window.google && window.google.translate) {
-        new window.google.translate.TranslateElement(
-          {
-            pageLanguage: 'en',
-            includedLanguages: 'en,hi,bn,te,mr,ta,ur,gu,kn,ml,pa',
-            layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
-            autoDisplay: false,
-          },
-          'google_translate_element'
-        );
-      }
-    };
-
-    if (!document.getElementById('google-translate-script')) {
-      const script = document.createElement('script');
-      script.id = 'google-translate-script';
-      script.src = '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-      script.async = true;
-      document.body.appendChild(script);
-    }
-  }, []);
-
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-3.5 sm:px-6 md:px-12 py-2 sm:py-3.5 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-3.5 sm:px-6 md:px-12 py-2 sm:py-3.5 ${
           isScrolled
             ? 'bg-slate-900/95 backdrop-blur-md shadow-xl border-b border-emerald-900/40 py-2 sm:py-2.5'
             : 'bg-gradient-to-b from-slate-950/95 via-slate-900/70 to-transparent'
@@ -172,16 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onDonateClick, onSearchClick, on
           {/* Desktop Right Controls: Search, Translate, Donate CTA */}
           <div className="hidden lg:flex items-center gap-3">
             {/* Google Translate Selector */}
-            <div className="relative group">
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 text-xs font-medium cursor-pointer hover:border-emerald-500 transition-colors">
-                <Languages className="w-4 h-4 text-emerald-400" />
-                <span>Translate</span>
-              </div>
-              <div
-                id="google_translate_element"
-                className="absolute right-0 top-full mt-2 hidden group-hover:block bg-slate-900 border border-slate-700 rounded-2xl p-2 shadow-2xl z-50 min-w-[160px]"
-              />
-            </div>
+            <LanguageTranslator />
 
             {/* Search Trigger Button */}
             {handleSearchClick && (
@@ -278,6 +238,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onDonateClick, onSearchClick, on
               </div>
 
               <div className="pt-3 border-t border-slate-800/80 flex flex-col gap-3">
+                <LanguageTranslator isMobile={true} onSelectLanguage={() => setMobileMenuOpen(false)} />
+
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
@@ -297,4 +259,3 @@ export const Navbar: React.FC<NavbarProps> = ({ onDonateClick, onSearchClick, on
     </>
   );
 };
-
