@@ -2,6 +2,13 @@ import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Languages, ChevronDown, Check, Search, X } from 'lucide-react';
 
+declare global {
+  interface Window {
+    googleTranslateElementInit?: () => void;
+    google?: any;
+  }
+}
+
 export interface Language {
   code: string;
   name: string;
